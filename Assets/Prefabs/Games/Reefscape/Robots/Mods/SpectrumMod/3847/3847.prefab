@@ -83700,7 +83700,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   drivetrainParent: {fileID: 4645104971896515016}
   drivetrainType: 0
-  maxOmega: 360
+  maxOmega: 540
   motor:
     motorType: 1
     config:
@@ -83955,31 +83955,31 @@ MonoBehaviour:
   PIDMax: 0
   I_zone: 0
   integratorRange: 0
-  maxOmega: 0
+  maxOmega: 280
   maxAlpha: 0
-  maxAlphaDot: 0
-  rotationApproachTime: 0.2
+  maxAlphaDot: 16000
+  rotationApproachTime: 0.15
   rotationPredictionTime: 0.06
-  alignControl: 0
-  positionK_p: 0
+  alignControl: 2
+  positionK_p: 5
   positionK_i: 0
-  positionK_d: 0
-  positionPIDMax: 0
+  positionK_d: 0.85
+  positionPIDMax: 4
   positionI_zone: 0
   positionIntegratorRange: 0
   maxVelocity: 0
   maxDeceleration: 10
-  maxJerk: 0
+  maxJerk: 480
   positionApproachTime: 0.1
   positionPredictionTime: 0.06
-  positionBrakingSafetyFactor: 0.5
+  positionBrakingSafetyFactor: 0.7
   recoveryThreshold: 4
-  x: 1.17
+  x: 1.435
   y: 0
   positionTolerance: 0.05
   enableForwardAlign: 1
   enableBackwardsAlign: 1
-  aimControl: 1
+  aimControl: 2
 --- !u!114 &6031443258848484930
 MonoBehaviour:
   m_ObjectHideFlags: 0
