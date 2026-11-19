@@ -83699,23 +83699,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   drivetrainParent: {fileID: 4645104971896515016}
-  wheelDiameter: 4
-  maxSpeed:
-    _obfuscationKey: 142393769
-    _encryptedValue: 1226830490
-  accelerationForce:
-    _obfuscationKey: 1816806288
-    _encryptedValue: 759841680
-  falloffPercent: 0.075
-  falloffExponent: 10
-  steerMultiplier: 1
-  speedDebug: 0
-  swerveAudioMixerGroup: {fileID: 4093094553572483033, guid: ed4b10d8b69fb1240aaf15a3cba9d0bd,
-    type: 2}
+  drivetrainType: 0
+  maxOmega: 360
+  motor:
+    motorType: 1
+    config:
+      K_p: 0.5
+      K_s: 0
+      K_v: 0.136
+      K_a: 0
+      StatorLimit: 120
+      SupplyLimit: 70
+      MaxVelocity: 0
+      MaxAcceleration: 0
+  realWorldWeightLbs: 128
+  motorsPerPowertrain: 1
+  gearRatio: 6.746
+  wheelDiameterInches: 3.815
+  wheelRotationalInertia: 0.002
+  mechanicalLossPercent: 1.5
+  frictionCoefficient: 1.3
+  biteFactor: 0.32
+  contactPatchWidthInches: 1.5
+  contactTolerance: 0.01
+  lateralGripResponse: 0.1
+  audioMixerGroup: {fileID: 4093094553572483033, guid: ed4b10d8b69fb1240aaf15a3cba9d0bd, type: 2}
   gearAudioResource: {fileID: 8300000, guid: affe685e481d252409ce6efa8d637caa, type: 3}
   treadAudioResource: {fileID: 8300000, guid: a678915028b06f14a96455d7b29c3fab, type: 3}
-  moveSpeedMultiplier: 0
-  rotationSpeedMultiplier: 0
+  debugWheelVelocity: 0
+  debugWheelTorque: 0
+  debugChassisPosition: 0
+  debugChassisVelocity: 0
 --- !u!114 &4273697338347943447
 MonoBehaviour:
   m_ObjectHideFlags: 0
