@@ -83743,10 +83743,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   alliance: 0
-  bumperMeshes:
-  - {fileID: 2736016561514865835}
-  blueBumperMaterial: {fileID: 2100000, guid: 593dd39015683cb438aeedbbde183e47, type: 2}
-  redBumperMaterial: {fileID: 2100000, guid: beac88e7f65263148b5008196ff949be, type: 2}
+  bumpers:
+    bumperMeshes:
+    - {fileID: 2736016561514865835}
+    materialIndex: 0
+    blueBumperMaterial: {fileID: 2100000, guid: 593dd39015683cb438aeedbbde183e47, type: 2}
+    redBumperMaterial: {fileID: 2100000, guid: beac88e7f65263148b5008196ff949be, type: 2}
+    Vanity:
+      AllowVanity: 0
+      VanityType: 0
+      VanityColor: {r: 0, g: 0, b: 0, a: 0}
+      VanityMaterial: {fileID: 0}
+      DisableOnVanity: []
+      EnableOnVanity: []
   <CurrentSetpoint>k__BackingField: 0
   <CurrentCoralStationMode>k__BackingField:
     <DropType>k__BackingField: 1
@@ -83765,7 +83774,7 @@ MonoBehaviour:
   wrist: {fileID: 6668393397305215812}
   climber: {fileID: 3669562547652218671}
   autoAlign: {fileID: 4600843022048767410}
-  bumpers: {fileID: 2736016561514865835}
+  bumperFabric: {fileID: 2736016561514865835}
   shoulderPid:
     kP: 0.5
     kI: 0

@@ -31,7 +31,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         [SerializeField] private GenericJoint wrist;
         [SerializeField] private GenericJoint climber;
         [Tooltip("Bumper renderer. RobotBase only recolours its first material slot (the inside faces), so the alliance material is copied to the rest")]
-        [SerializeField] private MeshRenderer bumpers;
+        [SerializeField] private MeshRenderer bumperFabric; // not "bumpers": RobotBase serializes its BumperSettings under that name
 
         [Header("PIDs")]
         [SerializeField] private PidConstants shoulderPid;
@@ -295,11 +295,11 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             wrist.UpdatePid(wristPid);
             climber.UpdatePid(climberPid);
 
-            var bumperMat = bumpers.sharedMaterial;
+            var bumperMat = bumperFabric.sharedMaterial;
             if (bumperMat != _bumperMat)
             {
                 _bumperMat = bumperMat;
-                bumpers.sharedMaterials = new[] { bumperMat, bumperMat, bumperMat };
+                bumperFabric.sharedMaterials = new[] { bumperMat, bumperMat, bumperMat };
             }
         }
 

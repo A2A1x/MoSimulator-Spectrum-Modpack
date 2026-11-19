@@ -19,7 +19,7 @@ MonoBehaviour:
     displayName: 
     robotPrefab: {fileID: 4108337974173178762, guid: e6cc1672bd2cb4f4bacdf0630a991f96, type: 3}
     mainMenuPrefab: {fileID: 1988056642793775902, guid: 86eaaaf7867a0924b891597933ffd370, type: 3}
-    spawnSelectionPrefab: {fileID: 0}
+    spawnSelectionPrefab: {fileID: 1625648089339851353, guid: 5006e71e54987724d837953b303cd5b8, type: 3}
     preloadGamePiece: {fileID: 2185987706872048638, guid: 970bdf84a203d9a4b8dc602974341a07, type: 3}
     tutorialCards:
     - {fileID: 6829736770845459078, guid: 5c2f8956230fc5346b1845fdf15ea3e8, type: 3}
