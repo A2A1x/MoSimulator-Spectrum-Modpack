@@ -83933,23 +83933,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84285a51c5b987842b784c1508e6a743, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  drivePID:
-    kP: 25
-    kI: 0
-    kD: 2
-    Max: 0.85
-    Isaturation: 1
-  rotatePID:
-    kP: 0.05
-    kI: 0
-    kD: 0.003
-    Max: 0.75
-    Isaturation: 1
-  offset: {x: 0, y: 0, z: 3.54}
-  rotation: 0
+  rotationReference: {fileID: 0}
+  debugEnabled: 0
+  K_p: 0
+  K_i: 0
+  K_d: 0
+  PIDMax: 0
+  I_zone: 0
+  integratorRange: 0
+  maxOmega: 0
+  maxAlpha: 0
+  maxAlphaDot: 0
+  rotationApproachTime: 0.2
+  rotationPredictionTime: 0.06
+  alignControl: 0
+  positionK_p: 0
+  positionK_i: 0
+  positionK_d: 0
+  positionPIDMax: 0
+  positionI_zone: 0
+  positionIntegratorRange: 0
+  maxVelocity: 0
+  maxDeceleration: 10
+  maxJerk: 0
+  positionApproachTime: 0.1
+  positionPredictionTime: 0.06
+  positionBrakingSafetyFactor: 0.5
+  recoveryThreshold: 4
+  x: 1.17
+  y: 0
+  positionTolerance: 0.05
   enableForwardAlign: 1
   enableBackwardsAlign: 1
-  maxAlignDistanceFeet: 10
+  aimControl: 1
 --- !u!114 &6031443258848484930
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using System.Linq;
+using Games.Reefscape.Components;
 using Games.Reefscape.Enums;
 using Games.Reefscape.Scoring.Scorers;
 using MoSimCore.BaseClasses.GameManagement;
@@ -23,8 +24,6 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         [Tooltip("Zones.netAlgaeZone: robot center this far (m) from the barge's center line, +-0.3. 9.618 - field center 8.774")]
         [SerializeField] private float netZoneDistance = 0.844f;
         [SerializeField] private float netZoneTolerance = 0.3f;
-        [Tooltip("Auto-align counts as aligned (green) once its position error is under this many meters")]
-        [SerializeField] private float alignedDistance = 0.05f;
         [Tooltip("Seconds per breathe cycle")]
         [SerializeField] private float breathePeriod = 2;
         [Tooltip("Breathe's faintest brightness (0-1 of full)")]
@@ -109,7 +108,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             else if (gm.GameState == GameState.Auto) Countdown(Time.time - _autoStart, 15);
             // Teleop, highest priority first
             else if (_robot.CurrentSetpoint == ReefscapeSetpoints.Barge && InNetZone()) Breathe(Green);
-            else if (aligning && atReefLevel && _autoAlign && _autoAlign.getDistance() <= alignedDistance) Breathe(Green);
+            else if (aligning && atReefLevel && _autoAlign && _autoAlign.InPosition()) Breathe(Green);
             else if (aligning) Breathe(Orange);
             else if (_robot.IntakingCoral) Breathe(CoralWhite);
             else if (_robot.IntakingAlgae) Breathe(Aquamarine);

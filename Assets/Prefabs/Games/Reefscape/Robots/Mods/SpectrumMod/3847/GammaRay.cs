@@ -30,7 +30,6 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         [SerializeField] private GenericJoint elbow;
         [SerializeField] private GenericJoint wrist;
         [SerializeField] private GenericJoint climber;
-        [SerializeField] private ReefscapeAutoAlign autoAlign;
         [Tooltip("Bumper renderer. RobotBase only recolours its first material slot (the inside faces), so the alliance material is copied to the rest")]
         [SerializeField] private MeshRenderer bumpers;
 
@@ -100,8 +99,6 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         [Tooltip("Twist angle (robot degrees) the wrist passes through when flipping between branches, so it goes over " +
                  "the poles instead of into them (Twist.checkClockwiseAwayFromBranch: 180; through 0 when reversed)")]
         [SerializeField] private float wristFlipVia = 180;
-        [Tooltip("Auto-align stops at the center of the reef face instead of in front of a branch")]
-        [SerializeField] private bool alignToFaceCenter = true;
 
         [Header("Scoring sequence (values from Spectrum's *States.java / configs)")]
         [Tooltip("TwistConfig.stageDelay: twist waits this long after a level is selected")]
@@ -185,6 +182,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
 
         private SpectrumPose _pose;
         private bool _reversed;      // scoring off the back: shoulder/elbow negated, twist turned 180 (as in Spectrum's code)
+        private bool _facingReef = true; // against the nearest reef; the base's FacingReef only knows our own alliance's
         private bool _branchTwist;   // twist comes from the chosen branch instead of the pose
         private float _climberTarget;
         private float? _disabledElevatorHeight; // set while disabled, see ApplyPose
@@ -218,7 +216,6 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         private bool _intakeFlipPressed;
         [Tooltip("Coral intake only switches sides once the station is this far (dot of forward and direction) past side-on, so it doesn't flicker")]
         [SerializeField] private float stationSideDeadband = 0.2f;
-        private Vector3 _baseAlignOffset;
         private Quaternion _pincherHomeRot;
         private float _pincherAngle;
         private bool _shoulderInPlace; // this setpoint's shoulder has reached its target once
@@ -227,8 +224,8 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         protected override void Update()
         {
             base.Update();
-            // The base latches FacingReef on these presses against our own alliance's reef, which is backwards at the
-            // other reef (stealing algae); redo it against whichever reef is nearest
+            // Latched on these presses against whichever reef is nearest: the base's FacingReef only checks our own
+            // alliance's reef, which is backwards at the other reef (stealing algae)
             if (BaseGameManager.Instance.RobotState != RobotState.Disabled &&
                 (L2Action.triggered || L3Action.triggered || L4Action.triggered ||
                  AutoAlignLeftAction.triggered || AutoAlignRightAction.triggered))
@@ -241,7 +238,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         private void CheckFacingNearestReef()
         {
             var reef = NearestReef(transform.position);
-            if (reef) FacingReef = Vector3.Dot(transform.forward, reef.transform.position - transform.position) > 0;
+            if (reef) _facingReef = Vector3.Dot(transform.forward, reef.transform.position - transform.position) > 0;
         }
 
         protected override void Start()
@@ -277,7 +274,6 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             _reefs = new[] { GameObject.Find("BlueReef"), GameObject.Find("RedReef") }.Where(r => r).ToArray();
             _barges = FindObjectsByType<BargeScorer>(FindObjectsSortMode.None)
                 .Select(b => b.GetComponent<BoxCollider>()).Where(c => c).ToArray();
-            if (autoAlign) _baseAlignOffset = autoAlign.offset;
             if (algaePincher) _pincherHomeRot = algaePincher.localRotation;
 
             RobotGamePieceController.SetPreload(coralStowState);
@@ -313,7 +309,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             CheckStationMode();
             // GamePieceController excludes the Robot layer on the rigidbody holding a piece (the wrist) and never clears
             // it, so the intake went through the bumpers. Held pieces keep their own per-collider exclusion.
-            wrist.GetRigidbody().excludeLayers &= ~_robotMask;
+            wrist.GetRigidbody().Value.excludeLayers &= ~_robotMask;
             if (_clearingCoral.Length > 0 && Time.time >= _clearUntil) SetCoralIgnoresRobot(Array.Empty<Collider>());
 
             bool flipPressed = IntakeModeToggleAction.IsPressed() && !_intakeFlipPressed &&
@@ -326,7 +322,6 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
                 _phaseStart = Time.time;
                 _released = false;
                 _shoulderInPlace = false;
-                // The base only updates FacingReef on L2-L4
                 if (CurrentSetpoint == ReefscapeSetpoints.L1) CheckFacingNearestReef();
             }
 
@@ -433,7 +428,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             UpdatePincher(hasAlgae || (wantAlgae && algaeIntake.GamePiece));
             bool robotEnabled = BaseGameManager.Instance.RobotState != RobotState.Disabled;
             float rollerDir = !robotEnabled ? 0 : wantCoral || wantAlgae ? 1 : CurrentSetpoint == ReefscapeSetpoints.Place ? -1 : 0;
-            if (intakeRoller) intakeRoller.SetAngularVelocity(rollerDir * rollerSpeed);
+            if (intakeRoller) intakeRoller.SetRpm(rollerDir * rollerSpeed);
             if (rollerAudio && rollerAudio.isPlaying != (rollerDir != 0))
             {
                 if (rollerDir != 0) rollerAudio.Play();
@@ -480,7 +475,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             foreach (var (_, joint, axis) in joints)
             {
                 var localAxis = AxisVector(axis);
-                var rb = joint.GetRigidbody();
+                var rb = joint.GetRigidbody().Value;
                 var cj = joint.GetComponent<ConfigurableJoint>();
                 _loops.TryGetValue(joint, out var loop);
                 float angle = JointAngle(joint, axis);
@@ -526,7 +521,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
         private void SetPose(SpectrumPose pose, bool reef = false, bool branch = false)
         {
             _pose = pose;
-            _reversed = reef && allowReverse && !FacingReef;  // FacingReef is updated by the L2-L4 buttons and auto-align
+            _reversed = reef && allowReverse && !_facingReef;
             _branchTwist = branch;
         }
 
@@ -706,7 +701,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             (invert ? -1 : 1) * (robotDegrees - home);
 
         /// While an auto-align button is held: works out which branch the driver picked, using the same
-        /// rule as ReefscapeAutoAlign, and moves the align target to the center of that reef face.
+        /// rule as ReefscapeAutoAlign, for the wrist's branch twist.
         // ponytail: picks the nearest reef face; ReefscapeAutoAlign can occasionally pick the second-nearest
         // when a robot sits between two faces. Read the face from ReefscapeAutoAlign if that becomes a problem.
         private void UpdateBranchSelection()
@@ -720,7 +715,7 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             bool isLeftSide = left;
             if (PlayerPrefs.GetInt("PerspectiveAutoAlign", 1) == 1)
             {
-                bool cameraFacesNode = Vector3.Dot(GetActiveCamera().transform.forward, face.transform.forward) > 0;
+                bool cameraFacesNode = Vector3.Dot(GetActiveCamera().Value.transform.forward, face.transform.forward) > 0;
                 isLeftSide = left ? !cameraFacesNode : cameraFacesNode;
             }
 
@@ -733,13 +728,6 @@ namespace Prefabs.Reefscape.Robots.Mods.SpectrumMod._3847
             var lookAt = reef ? reef.transform.position - faceCenter : faceCenter - transform.position;
             var lookRight = Vector3.Cross(Vector3.up, Vector3.ProjectOnPlane(lookAt, Vector3.up));
             _rightBranch = (Vector3.Dot(lookRight, branch.position - faceCenter) > 0) != swapBranchSides;
-
-            if (autoAlign && alignToFaceCenter)
-            {
-                // ReefscapeAutoAlign adds `offset` (inches, in the branch's frame) to the branch position
-                var toCenter = Quaternion.Inverse(branch.rotation) * (faceCenter - branch.position) / 0.0254f;
-                autoAlign.offset = _baseAlignOffset + new Vector3(toCenter.x, 0, 0);
-            }
         }
 
         /// Returns true once the held piece has been let go (or there was nothing to let go).
