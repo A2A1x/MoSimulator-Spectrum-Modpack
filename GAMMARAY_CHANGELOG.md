@@ -1,5 +1,26 @@
 # GammaRay (3847) Changelog
 
+# MoSim V26
+
+## v1.0.0
+
+GammaRay on MoSim's new V26 modding system, published on the Steam Workshop. Gameplay carries over from the 2025 v2.0.0 build, with these changes:
+
+### Drivetrain
+- Drives on V26's new drivetrain physics, set from Spectrum's 2025 robot code: Kraken X60 (FOC) swerve at 6.746:1 on 3.8 in wheels, 128 lb match weight, 4 m/s top speed
+- Turns at up to 540 deg/s
+
+### Auto Align
+- Uses V26's auto-align, with the same tuning as the official 118 robot
+- Still stops centered on the reef face, at the same distance as before, so the arm reaches both branches without moving the robot
+- The green "ready to score" LEDs come on once the robot is within 5 cm of its spot
+
+### Menus
+- New stowed robot model for the spawn selection screen
+- Bumpers take the alliance color through V26's bumper system
+
+# MoSim V25 (2025 builds)
+
 ## v2.0.0 (2026-11-05)
 
 ### Intake
