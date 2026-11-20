@@ -83750,9 +83750,9 @@ MonoBehaviour:
     blueBumperMaterial: {fileID: 2100000, guid: 593dd39015683cb438aeedbbde183e47, type: 2}
     redBumperMaterial: {fileID: 2100000, guid: beac88e7f65263148b5008196ff949be, type: 2}
     Vanity:
-      AllowVanity: 0
-      VanityType: 0
-      VanityColor: {r: 0, g: 0, b: 0, a: 0}
+      AllowVanity: 1
+      VanityType: 2
+      VanityColor: {r: 0.50980395, g: 0.40392157, b: 0.7254902, a: 1}
       VanityMaterial: {fileID: 0}
       DisableOnVanity: []
       EnableOnVanity: []

@@ -18,6 +18,7 @@ GammaRay on MoSim's new V26 modding system, published on the Steam Workshop. Gam
 ### Menus
 - New stowed robot model for the spawn selection screen
 - Bumpers take the alliance color through V26's bumper system
+- Purple vanity bumpers in Spectrum purple: turn on Use Vanity in singleplayer
 
 # MoSim V25 (2025 builds)
 
