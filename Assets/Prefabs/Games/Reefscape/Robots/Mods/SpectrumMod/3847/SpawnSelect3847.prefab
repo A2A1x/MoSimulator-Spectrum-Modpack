@@ -31958,7 +31958,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4806541418119394267}
-  - component: {fileID: 5504995551575992742}
   - component: {fileID: 8431216826488237528}
   - component: {fileID: 2181503164224838694}
   m_Layer: 6
@@ -31987,7 +31986,40 @@ Transform:
   - {fileID: 3227477387646669356}
   - {fileID: 9092758464893712901}
   - {fileID: 8116498546555360657}
+  - {fileID: 7066513579506286872}
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7241181323072199750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7066513579506286872}
+  - component: {fileID: 5504995551575992742}
+  m_Layer: 6
+  m_Name: Bumper
+  m_TagString: Bumpers
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7066513579506286872
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7241181323072199750}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4806541418119394267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &5504995551575992742
 BoxCollider:
@@ -31995,7 +32027,7 @@ BoxCollider:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1625648089339851353}
+  m_GameObject: {fileID: 7241181323072199750}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -32004,7 +32036,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -32063,7 +32095,7 @@ MonoBehaviour:
     Isaturation: 0
   bumperMeshes:
   - {fileID: 7493117002972288284}
-  materialIndex: 0
+  materialIndex: 1
 --- !u!1 &1626623705623175755
 GameObject:
   m_ObjectHideFlags: 0
