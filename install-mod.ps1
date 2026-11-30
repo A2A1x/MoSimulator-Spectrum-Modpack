@@ -1,44 +1,46 @@
-# Assembles the built SpectrumMod and installs it into the real game's Mods folder, or zips it for testers.
-# Run after Unity: Addressables Groups -> Build -> New Build -> Default Build Script.
-# Mac/Linux: switch the build target (File -> Build Settings) to that platform before building, then pass -Platform.
-#   .\install-mod.ps1                    # install the Windows build locally
-#   .\install-mod.ps1 -Zip               # Releases\SpectrumMod-v<modpack version>-Windows.zip
-#   .\install-mod.ps1 -Platform OSX      # Releases\SpectrumMod-v<modpack version>-MacOS.zip (non-Windows always zips)
-# Or build, zip and install everything in one go from Unity: Tools > Build Mod (all platforms)
-param([string]$Group = "SpectrumMod", [string]$Dll = "GammaRay",
-      [ValidateSet("Windows", "OSX", "Linux")][string]$Platform = "Windows", [switch]$Zip)
+# Installs the built SpectrumMod into MoSim's Mods folder, or zips it for players (MoSim V26).
+# Build first in Unity: select ReefscapeModpack.asset, then Tools > Modding > Full Build Selected Modpack (All Platforms)
+# (or Build Selected Modpack for Windows only). The build lands in BuiltMods\reefscape_spectrummod\<platform>.
+#   .\install-mod.ps1          # install the Windows build locally
+#   .\install-mod.ps1 -Zip     # Releases\SpectrumMod-V26-v<modpack version>-<OS>.zip for each built platform
+param([switch]$Zip)
 $ErrorActionPreference = "Stop"
 
 $root = $PSScriptRoot
-$aa = "$root\Library\com.unity.addressables\aa\$Platform"
-if (-not (Test-Path "$aa\catalog.json")) { throw "No $Platform catalog in $aa - build the mod in Unity with the $Platform target first." }
+$id = "reefscape_spectrummod"
+$built = "$root\BuiltMods\$id"
+$platforms = [ordered]@{ Windows = "standalonewindows64"; MacOS = "standaloneosx"; Linux = "standalonelinux64" }
 
-# Take the bundles this platform's catalog references: every platform builds into the same Mods\<Group> folder,
-# and old builds leave stale bundles behind there.
-$names = [regex]::Matches((Get-Content "$aa\catalog.json" -Raw), '[\w-]+\.bundle') | ForEach-Object Value | Sort-Object -Unique
-$bundles = $names | ForEach-Object { "$root\Mods\$Group\$_" }
-$missing = $bundles | Where-Object { -not (Test-Path $_) }
-if (-not $names -or $missing) { throw "Bundle(s) missing from $root\Mods\$Group - rebuild the mod in Unity: $missing" }
+if (-not $Zip) {
+    $src = "$built\$($platforms.Windows)"
+    if (-not (Test-Path "$src\modpack.json")) { throw "No Windows build in $src - build the mod in Unity first." }
+    $dest = "$env:USERPROFILE\AppData\LocalLow\CascadeStudios\MoSim\Mods\$id"
+    # Replace, never merge
+    if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+    New-Item -ItemType Directory $dest | Out-Null
+    Copy-Item $src $dest -Recurse
+    Get-ChildItem "$dest\$($platforms.Windows)" | Format-Table Name, Length, LastWriteTime
+    Write-Host "Installed to $dest. Restart MoSim if it's open."
+    return
+}
 
-$install = $Platform -eq "Windows" -and -not $Zip
-$dest = if ($install) { "$env:USERPROFILE\AppData\LocalLow\CascadeStudios\MoSimulator\Mods\$Group" } else { "$env:TEMP\mod-zip\$Group" }
-
-# Replace, never merge (bundle name changes every build).
-if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
-New-Item -ItemType Directory $dest | Out-Null
-
-Copy-Item $bundles $dest
-Copy-Item "$aa\catalog.json", "$aa\catalog.hash", "$aa\settings.json" $dest
-Copy-Item "$root\Library\ScriptAssemblies\$Dll.dll" $dest
-
-Get-ChildItem $dest | Format-Table Name, Length, LastWriteTime
-if ($install) { Write-Host "Installed to $dest"; return }
-
-# Named after the modpack version, e.g. SpectrumMod-v2.0.0-beta-MacOS.zip
-$version = [regex]::Match((Get-Content "$root\Assets\Prefabs\Reefscape\Robots\Mods\$Group\ReefscapeModpack.asset" -Raw), 'modpackVersion: (\S+)').Groups[1].Value
-$name = if ($Platform -eq "OSX") { "MacOS" } else { $Platform }
+# Named after the modpack version, e.g. SpectrumMod-V26-v1.0.0-MacOS.zip ("V26" keeps them apart from the 2025 zips)
+$asset = "$root\Assets\Prefabs\Games\Reefscape\Robots\Mods\SpectrumMod\ReefscapeModpack.asset"
+$version = [regex]::Match((Get-Content $asset -Raw), 'modpackVersion: (\S+)').Groups[1].Value
 New-Item -ItemType Directory "$root\Releases" -Force | Out-Null
-$zipPath = "$root\Releases\$Group-v$version-$name.zip"
-Compress-Archive -Path $dest -DestinationPath $zipPath -Force
-Remove-Item (Split-Path $dest) -Recurse -Force
-Write-Host "Wrote $zipPath"
+foreach ($os in $platforms.Keys) {
+    $src = "$built\$($platforms[$os])"
+    if (-not (Test-Path "$src\modpack.json")) { Write-Host "No $os build in $src, skipped."; continue }
+    # Only Full Build rebuilds every platform, so another platform's folder can hold an older build
+    $builtVersion = (Get-Content "$src\modpack.json" -Raw | ConvertFrom-Json).version
+    if ($builtVersion -ne $version) { Write-Host "$os build is v$builtVersion, not v$version - rebuild all platforms. Skipped."; continue }
+    # The zip holds reefscape_spectrummod\<platform>\..., the layout MoSim loads from its Mods folder
+    $stage = "$env:TEMP\mod-zip\$id"
+    if (Test-Path "$env:TEMP\mod-zip") { Remove-Item "$env:TEMP\mod-zip" -Recurse -Force }
+    New-Item -ItemType Directory $stage | Out-Null
+    Copy-Item $src $stage -Recurse
+    $zipPath = "$root\Releases\SpectrumMod-V26-v$version-$os.zip"
+    Compress-Archive -Path $stage -DestinationPath $zipPath -Force
+    Write-Host "Wrote $zipPath"
+}
+Remove-Item "$env:TEMP\mod-zip" -Recurse -Force -ErrorAction SilentlyContinue

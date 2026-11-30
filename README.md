@@ -12,18 +12,22 @@ This fork adds **SpectrumMod**, a modpack with Spectrum 3847's 2025 robot, Gamma
 [Watch the teaser on YouTube](https://youtu.be/1Y1DCv1BIts)
 
 ### Install
-Download the zip for your OS from [Releases](https://github.com/A2A1x/MoSimulator-Public/releases), then install it with the script for your OS. Each one finds the newest SpectrumMod zip in your Downloads folder (or takes a zip you give it) and replaces any older version:
+SpectrumMod is built for **MoSim V26**. Get it either way:
 
-- **Windows:** double-click [install-mod.bat](install-mod.bat), or drag the zip onto it
-- **macOS / Linux:** run `bash install-mod.sh` in Terminal ([install-mod.sh](install-mod.sh)), or `bash install-mod.sh path/to.zip`
+- **Steam Workshop:** subscribe to SpectrumMod in MoSim's Steam Workshop
+- **GitHub:** download the V26 zip for your OS from [Releases](https://github.com/A2A1x/MoSimulator-Spectrum-Modpack/releases), then install it with the script for your OS. Each one finds the newest SpectrumMod zip in your Downloads folder (or takes a zip you give it) and replaces any older version:
+  - **Windows:** double-click [install-mod.bat](install-mod.bat), or drag the zip onto it
+  - **macOS / Linux:** run `bash install-mod.sh` in Terminal ([install-mod.sh](install-mod.sh)), or `bash install-mod.sh path/to.zip`
 
-Restart the game after installing. To install by hand, put the `SpectrumMod` folder from inside the zip into the game's `Mods` folder:
+Restart MoSim after installing, then pick the **SpectrumMod** modpack and **GammaRay** in robot setup: MoSim only loads the modpacks players have picked. To install by hand, put the `reefscape_spectrummod` folder from inside the zip into MoSim's `Mods` folder:
 
 | OS | Mods folder |
 |---|---|
-| Windows | `%USERPROFILE%\AppData\LocalLow\CascadeStudios\MoSimulator\Mods` |
-| macOS | `~/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/Mods` |
-| Linux | `~/.config/unity3d/CascadeStudios/MoSimulator/Mods` |
+| Windows | `%USERPROFILE%\AppData\LocalLow\CascadeStudios\MoSim\Mods` |
+| macOS | `~/Library/Application Support/com.mosimulator.mosimulator/Mods` |
+| Linux | `~/.config/unity3d/CascadeStudios/MoSim/Mods` |
+
+**2025 builds** (MoSimulator v25) are still on [Releases](https://github.com/A2A1x/MoSimulator-Spectrum-Modpack/releases) under the `gammaray-2025-*` tags, with the install scripts from those releases.
 
 ### Playing GammaRay
 - Scores L1–L4 off the front or back, whichever side faces the reef
@@ -35,17 +39,16 @@ Restart the game after installing. To install by hand, put the `SpectrumMod` fol
 - Robot Signal Light: solid orange while disabled, blinking while enabled
 - Chains and belts run with the mechanisms they drive, turning their sprockets and pulleys; the elevator belts follow the carriage
 
-Tested on MoSimulator v25.3.1 (Windows).
+Tested on MoSim V26 (Windows).
 
 ### Building
-The mod lives in `Assets/Prefabs/Reefscape/Robots/Mods/SpectrumMod` (robot code: `3847/GammaRay.cs`). In Unity, **Tools > Build Mod (all platforms)** builds the Addressables for Windows, macOS and Linux, zips each as `Releases/SpectrumMod-v<version>-<OS>.zip`, and installs the Windows build into your local game. The version comes from `modpackVersion` in `ReefscapeModpack.asset`. To build one platform by hand, see [install-mod.ps1](install-mod.ps1) (a build tool; the install scripts above are for players).
+The mod lives in `Assets/Prefabs/Games/Reefscape/Robots/Mods/SpectrumMod` (robot code: `3847/GammaRay.cs`). In Unity, select `ReefscapeModpack.asset`, then **Tools > Modding > Full Build Selected Modpack (All Platforms)** builds Windows, macOS and Linux into `BuiltMods/reefscape_spectrummod/<platform>` (**Build Selected Modpack** builds Windows only). The version comes from `modpackVersion` in `ReefscapeModpack.asset`. Then [install-mod.ps1](install-mod.ps1) installs the Windows build into your local MoSim, and `install-mod.ps1 -Zip` zips each platform as `Releases/SpectrumMod-V26-v<version>-<OS>.zip` (a build tool; the install scripts above are for players). **Tools > Modding > Steam Workshop Uploader** publishes to the Workshop.
 
 The animated chains and belts are baked from the CAD meshes by **Tools > GammaRay > Bake Chains and Belts** ([GammaRayChainBeltBaker.cs](Assets/Editor/GammaRayChainBeltBaker.cs)); rerun it after changing the model.
 
 ### Branches
-- `SpectrumMod`: the latest released version
-- `GammaRay-beta-v*`: work on the next beta
-- `GammaRay-v*`: work on the next release
+- `v26`: GammaRay for MoSim V26
+- `SpectrumMod`: the last 2025 (MoSimulator v25) build
 
 <br>
 Note: MoSimulator's source code is protected by a custom proprietary license. By downloading or interacting with this repository, you agree to the terms outlined in the LICENSE file.
