@@ -14,7 +14,7 @@ This fork adds **SpectrumMod**, a modpack with Spectrum 3847's 2025 robot, Gamma
 ### Install
 SpectrumMod is built for **MoSim V26**. Get it either way:
 
-- **Steam Workshop:** subscribe to SpectrumMod in MoSim's Steam Workshop
+- **Steam Workshop:** subscribe to [SpectrumMod on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848876380)
 - **GitHub:** download the V26 zip for your OS from [Releases](https://github.com/A2A1x/MoSimulator-Spectrum-Modpack/releases), then install it with the script for your OS. Each one finds the newest SpectrumMod zip in your Downloads folder (or takes a zip you give it) and replaces any older version:
   - **Windows:** double-click [install-mod.bat](install-mod.bat), or drag the zip onto it
   - **macOS / Linux:** run `bash install-mod.sh` in Terminal ([install-mod.sh](install-mod.sh)), or `bash install-mod.sh path/to.zip`

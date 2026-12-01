@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01ffd97bda344b518d04b8600ee71ef6, type: 3}
+  m_Name: ReefscapeModpack_WorkshopMetadata
+  m_EditorClassIdentifier: 
+  modpack: {fileID: 11400000, guid: 0b3634cd60d6f944cad2895d07436159, type: 2}
+  title: SpectrumMod
+  description: "[h1]GammaRay \u2014 Spectrum 3847 (2025)[/h1]\r\nSpectrum's 2025
+    Reefscape robot, driven by the poses and scoring sequence from Spectrum's own
+    robot code.\r\n\r\n[h2]Features[/h2]\r\n[list]\r\n[*]Scores L1\u2013L4 off the
+    front or back, whichever side faces the reef\r\n[*]Auto-align left/right picks
+    the branch; the wrist turns toward it\r\n[*]Ground coral intake by default; Robot
+    Special toggles human player station intake\r\n[*]Intake Mode Toggle (D-pad left)
+    while intaking flips the ground intake to the other side\r\n[*]Algae from the
+    ground, stack and low/high reef; barge and processor scoring\r\n[*]Works at either
+    alliance's reef, so you can steal algae from the other side\r\n[*]Drivetrain
+    set from Spectrum's real robot: Kraken X60 FOC swerve, 6.746:1, 128 lb, 4 m/s\r\n[*]Animated
+    chains and belts, LED patterns for each robot state, and purple vanity bumpers\r\n[/list]\r\n\r\n[h2]Controls
+    tips[/h2]\r\nUse Vanity in singleplayer for purple bumpers. Green LEDs mean you're
+    aligned and ready to score.\r\n\r\nChangelog and source: https://github.com/A2A1x/MoSimulator-Spectrum-Modpack"
+  previewImage: {fileID: 2800000, guid: 1c174461e5e763148ac8c19a0859c1b5, type: 3}
+  tags: []
+  visibility: 2
+  publishedFileId: 3848876380
+  autoBumpPatchOnBuild: 0
